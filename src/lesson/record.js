@@ -20,13 +20,7 @@
  * silently delete the rest; the raw object is what goes back to `localStorage`,
  * with only the two keys this module owns changed.
  */
-import { KEY, drillKey, read } from '../path/progress.js';
-
-/** The device's own storage, or `null` where there is none — private mode, a
- *  browser that refuses it, or a test that did not hand one in. */
-export function deviceStorage() {
-  try { return globalThis.localStorage ?? null; } catch { return null; }
-}
+import { KEY, deviceStorage, drillKey, read } from '../path/progress.js';
 
 const object = (value) => (value && typeof value === 'object' && !Array.isArray(value) ? value : {});
 

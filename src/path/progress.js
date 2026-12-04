@@ -70,7 +70,7 @@ export function read(store = deviceStorage()) {
   }
 }
 
-function deviceStorage() {
+export function deviceStorage() {
   try { return globalThis.localStorage ?? null; } catch { return null; }
 }
 
