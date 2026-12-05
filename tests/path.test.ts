@@ -28,6 +28,7 @@ import {
   bossKey,
   byId,
   counts,
+  deviceStorage,
   drillKey,
   finished,
   heldBy,
@@ -387,5 +388,48 @@ describe('the maths', () => {
   test('finishing everything puts the child nowhere on the map', () => {
     expect(here(allDoneExcept())).toBeNull();
     expect(finished(allDoneExcept(), allStops[0])).toBe(true);
+  });
+});
+
+describe("the device's storage, asked for in one place", () => {
+  /* `read()` and the lesson's writer both default to the device's own storage,
+   * and both used to carry their own copy of the lookup. They now share this one,
+   * so what it answers is the contract the two of them are built on: a store where
+   * the browser has one, and `null` — never a throw — where it refuses or has none,
+   * which is a child whose progress does not stick rather than a screen that dies. */
+  const browser = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
+
+  const withLocalStorage = (run: () => void) => {
+    try {
+      run();
+    } finally {
+      if (browser) Object.defineProperty(globalThis, 'localStorage', browser);
+      else delete (globalThis as { localStorage?: unknown }).localStorage;
+    }
+  };
+
+  test('answers with the store the browser has', () => {
+    const store = { getItem: () => null, setItem: () => {}, removeItem: () => {}, key: () => null, clear: () => {}, length: 0 };
+    withLocalStorage(() => {
+      Object.defineProperty(globalThis, 'localStorage', { configurable: true, writable: true, value: store });
+      expect(deviceStorage()).toBe(store as unknown as Storage);
+    });
+  });
+
+  test('answers null where the browser has none, so a screen still opens', () => {
+    withLocalStorage(() => {
+      Object.defineProperty(globalThis, 'localStorage', { configurable: true, writable: true, value: undefined });
+      expect(deviceStorage()).toBeNull();
+    });
+  });
+
+  test('answers null where the browser refuses the read, rather than throwing', () => {
+    withLocalStorage(() => {
+      Object.defineProperty(globalThis, 'localStorage', {
+        configurable: true,
+        get() { throw new Error('private mode'); },
+      });
+      expect(deviceStorage()).toBeNull();
+    });
   });
 });
