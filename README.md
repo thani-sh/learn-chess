@@ -71,3 +71,5 @@ deploys it to GitHub Pages.
 and the one third-party file is PixiJS — vendored with its licence and its provenance in
 [`vendor/README.md`](vendor/README.md). Every asset's terms, and where it came from, are in
 [`ATTRIBUTION.md`](ATTRIBUTION.md) and in the record `assets/manifest.json` keeps of it.
+
+<!-- probe: does validate start from this head -->
