@@ -29,19 +29,20 @@ pack are in [`assets/source/`](assets/source/), and the file-by-file list is
   `assets/manifest.json` names the member each one came from.
 - **Kenney Interface Sounds** — Kenney — **CC0** —
   <https://kenney.nl/assets/interface-sounds>. The archive ships unmodified as
-  `assets/source/kenney_interface-sounds.zip`. Modified: none — the three shipped sounds are
-  byte-for-byte copies of `drop_001.ogg` (a move), `confirmation_002.ogg` (a star) and
-  `select_003.ogg` (a swoosh).
+  `assets/source/kenney_interface-sounds.zip` and **nothing from it is used**: the three
+  sounds it supplied (`drop_001.ogg`, `confirmation_002.ogg`, `select_003.ogg`) were
+  precached by the worker and played by no module in `src/`, so they went with the rest
+  of the dead preloads. It is kept so the archive matches what was actually collected.
 - **Kenney UI Audio** — Kenney — **CC0** — <https://kenney.nl/assets/ui-audio>. The archive
   ships unmodified as `assets/source/kenney_ui-audio.zip` and **nothing from it is used**:
-  the three sounds above come from Interface Sounds, and this pack was downloaded as a
-  candidate. It is kept so the archive matches what was actually collected.
-- **Inter** — Rasmus Andersson — **OFL 1.1** — <https://rsms.me/inter/>. Shipped as the latin
-  subset at `assets/fonts/inter-latin.woff2`, with the licence beside it in
-  `assets/fonts/OFL-Inter.txt`. Not modified.
+  it was downloaded as a candidate. It is kept so the archive matches what was actually
+  collected.
+- **Inter** — Rasmus Andersson — **OFL 1.1** — <https://rsms.me/inter/>. **Not shipped any
+  more.** The latin subset and its OFL text were precached and drawn by nothing — every
+  screen draws `system-ui` from `src/ui/theme.js:76`, and no `@font-face` anywhere in the
+  tree named the file — so both went with the rest of the dead preloads.
 - **Space Grotesk** — Florian Karsten — **OFL 1.1** — <https://fonts.floriankarsten.com/space-grotesk>.
-  Shipped as the latin subset at `assets/fonts/space-grotesk-latin.woff2`, with the licence
-  beside it in `assets/fonts/OFL-SpaceGrotesk.txt`. Not modified.
+  **Not shipped any more**, for the same reason: no `@font-face` ever named it.
 
 ## Generated for this project
 

@@ -33,30 +33,6 @@
       "source": "this repository's previous release (v1)"
     },
     {
-      "path": "assets/share-card.png",
-      "bytes": 92427,
-      "sha256": "c712d4cd62d498830a1e3ad3956445992615aed959eb3f8a53e4af4d53db1af3",
-      "source": "this repository's previous release (v1)"
-    },
-    {
-      "path": "assets/audio/move.ogg",
-      "bytes": 5859,
-      "sha256": "692ee3a6f1821402ca649ff735bee9591dc4846c8098fc7d6a90fd15fa57c1af",
-      "source": "Kenney Interface Sounds \u2014 Audio/drop_001.ogg (unchanged)"
-    },
-    {
-      "path": "assets/audio/star.ogg",
-      "bytes": 14169,
-      "sha256": "33b17a9a9a2397c62b285c52c33a907fdffb476909c99e42dde603f6a7a8b12c",
-      "source": "Kenney Interface Sounds \u2014 Audio/confirmation_002.ogg (unchanged)"
-    },
-    {
-      "path": "assets/audio/swoosh.ogg",
-      "bytes": 6901,
-      "sha256": "9a612fd2f513d52a296906b41071c990f75defe56be3bee60d2d4e2423b51b8b",
-      "source": "Kenney Interface Sounds \u2014 Audio/select_003.ogg (unchanged)"
-    },
-    {
       "path": "assets/board/dark.png",
       "bytes": 473,
       "sha256": "654c68d0d5051ec487cdca806514148bc34bc26b1dfff876219d8345aeca3942",
@@ -73,30 +49,6 @@
       "bytes": 13693,
       "sha256": "6e53d2a9e014d55e0e64ca6153593fc70833cbbd4c5c882ac1b392fb809819f0",
       "source": "generated for this project"
-    },
-    {
-      "path": "assets/fonts/OFL-Inter.txt",
-      "bytes": 4377,
-      "sha256": "5b9321a4298cfeb6b34354164a1c3afc3db114569984c502b9b35d988fd58c57",
-      "source": "this repository's previous release (v1)"
-    },
-    {
-      "path": "assets/fonts/OFL-SpaceGrotesk.txt",
-      "bytes": 4495,
-      "sha256": "564ce565c371c5e5bbf286006565a7c9aa55a9f56e7ca58d56e05d649dd61a72",
-      "source": "this repository's previous release (v1)"
-    },
-    {
-      "path": "assets/fonts/inter-latin.woff2",
-      "bytes": 48256,
-      "sha256": "3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62",
-      "source": "this repository's previous release (v1)"
-    },
-    {
-      "path": "assets/fonts/space-grotesk-latin.woff2",
-      "bytes": 22288,
-      "sha256": "0640890476fc1198ab4de571fb658de443c4d85b66466ec09534a8737ab1ce9d",
-      "source": "this repository's previous release (v1)"
     },
     {
       "path": "assets/map/world.jpg",

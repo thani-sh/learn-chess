@@ -281,6 +281,38 @@ checks.push(`copy within a nine-year-old's budgets (longest prompt ${longest.pro
     }
   }
 
+  /* The other direction, and the one this file was missing: a path the manifest
+     lists must be named by something the game loads. A path named only by a meta
+     tag does not count — `content="…/assets/share-card.png"` is a string a
+     sharing service reads, not a request this page makes — and a file whose path
+     is built from a template is exempt by directory, because the checker cannot
+     see the string. Eight paths were precached and named by nothing when this
+     rule was written: 198,772 raw bytes, 187,725 of them gzipped, downloaded on
+     a child's connection before the map could draw. */
+  const loaders = [...(await glob('src/**/*.js')), 'index.html', 'manifest.webmanifest'];
+  const namedByCode = new Set<string>();
+  for (const file of loaders) {
+    const text = await read(file);
+    if (file === 'index.html') {
+      for (const match of text.matchAll(/(?:href|src)="(assets\/[^"]+)"/g)) namedByCode.add(match[1]);
+    } else if (file === 'manifest.webmanifest') {
+      for (const match of text.matchAll(/"src":\s*"(assets\/[^"]+)"/g)) namedByCode.add(match[1]);
+    } else {
+      for (const match of text.matchAll(/['"](assets\/[^'"$]+)['"]/g)) namedByCode.add(match[1]);
+    }
+  }
+  /* `assets/pieces/**` is named by one template in `src/board/art.js`, so that
+     directory is checked as a whole rather than path by path. */
+  const TEMPLATED = ['assets/pieces/'];
+  const templated = [...named].filter((path) => TEMPLATED.some((dir) => path.startsWith(dir)));
+  let namedCount = 0;
+  for (const path of named) {
+    if (templated.includes(path)) continue;
+    if (namedByCode.has(path)) { namedCount += 1; continue; }
+    problems.push(`${MANIFEST} lists ${path}, and nothing the game loads names it: the worker would fetch it on every install and no screen would draw it`);
+  }
+  checks.push(`the manifest is named by code: ${namedCount} of ${named.size} paths read out of ${loaders.length} loaders, ${templated.length} more under ${TEMPLATED.join(', ')} from one template`);
+
   /* The map's files, measured off the tree rather than off the record the runs above
      just checked: the record says what should be there, this says what is. */
   const files = await glob(`${ART}**/*`);
